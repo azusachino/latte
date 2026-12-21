@@ -29,6 +29,7 @@ Deliver Milestone 0.2.0 across three foundational pillars:
 - **Dependency Pruning**:
   Remove `androidx.compose.material:material-icons-extended`.
   Create `com.azusachino.latte.ui.common.LatteIcons` declaring only the ~15 icons used by the app.
+
 - **R8 & ProGuard**:
   In `app/build.gradle.kts`:
 
@@ -43,6 +44,7 @@ Deliver Milestone 0.2.0 across three foundational pillars:
   ```
 
   `app/proguard-rules.pro` retains keep rules for `kotlinx.serialization`, Coil 3, OkHttp, Tink, and AndroidX Datastore.
+
 - **Verification Gate**:
   Add `assembleRelease` to `make validate` to guarantee release shrinking is verified on CI before tags are cut.
 
@@ -51,6 +53,7 @@ Deliver Milestone 0.2.0 across three foundational pillars:
 - **Dynamic DoH Resolver**:
   Implement `DnsOverHttps` fallback inside `OkHttpProvider.kt`:
   Queries `Dns.SYSTEM` first for speed and local caching; if `UnknownHostException` or lookup failure occurs, queries Cloudflare (`1.1.1.1`) or Google (`8.8.8.8`) DoH.
+
 - **Network Security Config**:
   Declare `res/xml/network_security_config.xml`:
 
